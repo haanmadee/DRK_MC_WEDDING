@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #821131; /* Burgundy Khas Nona */
+    --gold: #c5a059;   /* Warna Emas Wedding */
+    --paper: #f9f5f0;  /* Warna Kertas Krem Mahal */
+    --text: #1a1a1a;
+    
+    --font-title: 'Cinzel', serif; /* Font Judul Wedding Klasik */
+    --font-serif: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    background-color: #e0e0e0;
+    font-family: var(--font-body);
+    color: var(--text);
+  }
+
+  .container {
+    max-width: 480px; margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    box-shadow: 0 0 50px rgba(0,0,0,0.1);
+    padding-bottom: 60px;
+    position: relative;
+    overflow-x: hidden;
+    border: 1px solid #dcdcdc;
+  }
+
+  /* --- HERO: OVERLAPPING TITLE LAYOUT --- */
+  .hero-editorial {
+    position: relative;
+    height: 450px;
+    margin-bottom: 60px;
+  }
+
+  .hero-img {
+    width: 100%; height: 380px;
+    object-fit: cover;
+    filter: sepia(20%) contrast(90%); /* Efek Vintage Wedding */
+  }
+
+  .hero-overlay-box {
+    position: absolute;
+    bottom: 0; left: 20px; right: 20px;
+    background: #fff;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .brand-tag {
+    font-size: 8px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); display: block; margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-family: var(--font-title); font-size: 28px; line-height: 1.2;
+    color: var(--primary); margin: 0; font-weight: 600;
+  }
+  
+  .sub-title {
+    font-family: var(--font-serif); font-size: 14px; font-style: italic;
+    color: #555; margin-top: 5px;
+  }
+
+  /* --- SIDE TEXT (VERTICAL) --- */
+  .side-text {
+    position: absolute; top: 150px; right: -40px;
+    transform: rotate(90deg);
+    font-size: 9px; letter-spacing: 3px; color: #aaa;
+    text-transform: uppercase;
+  }
+
+  /* --- INTRO STORY --- */
+  .story-section {
+    padding: 0 35px; text-align: center; margin-bottom: 40px;
+  }
+  .story-text {
+    font-size: 12px; line-height: 1.8; color: #444;
+  }
+  .story-text::first-line {
+    font-variant: small-caps; letter-spacing: 1px; color: var(--primary); font-weight: 500;
+  }
+
+  /* --- MENTOR DUO (LAYOUT BARU) --- */
+  .mentor-section {
+    background: #fff; padding: 40px 20px;
+    margin: 20px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;
+  }
+
+  .section-label {
+    text-align: center; font-family: var(--font-title); font-size: 14px;
+    color: var(--text); margin-bottom: 25px; letter-spacing: 2px;
+  }
+
+  .duo-frame {
+    display: flex; justify-content: center; gap: 15px; align-items: flex-start;
+  }
+
+  .mentor-card { width: 45%; text-align: center; }
+
+  .mentor-img {
+    width: 100px; height: 120px; object-fit: cover;
+    border-radius: 50px 50px 0 0; /* Arch Shape */
+    border: 2px solid var(--gold); padding: 3px;
+    margin-bottom: 10px;
+  }
+
+  .mentor-name {
+    font-family: var(--font-serif); font-size: 14px; font-weight: 700; color: var(--primary);
+  }
+  .mentor-role {
+    font-size: 9px; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-top: 3px;
+  }
+
+  /* --- CURRICULUM: WEDDING MENU STYLE --- */
+  .menu-curriculum {
+    padding: 30px; margin: 20px;
+    border: 1px solid var(--gold);
+    background: #fff;
+    position: relative;
+  }
+  
+  /* Hiasan Sudut */
+  .corner {
+    position: absolute; width: 10px; height: 10px; border: 1px solid var(--primary);
+  }
+  .tl { top: 5px; left: 5px; border-right: none; border-bottom: none; }
+  .tr { top: 5px; right: 5px; border-left: none; border-bottom: none; }
+  .bl { bottom: 5px; left: 5px; border-right: none; border-top: none; }
+  .br { bottom: 5px; right: 5px; border-left: none; border-top: none; }
+
+  .menu-head {
+    text-align: center; font-family: var(--font-serif); font-size: 20px;
+    font-style: italic; color: var(--primary); margin-bottom: 20px;
+    text-decoration: underline; text-decoration-color: var(--gold);
+  }
+
+  .menu-list { list-style: none; padding: 0; text-align: center; }
+  .menu-list li {
+    font-family: var(--font-title); font-size: 11px; color: #333;
+    padding-bottom: 10px; margin-bottom: 10px;
+    border-bottom: 1px dotted #ccc;
+  }
+  .menu-list li:last-child { border: none; }
+  .menu-list li span {
+    display: block; font-family: var(--font-body); font-size: 9px;
+    color: #777; margin-top: 3px; text-transform: none; font-weight: 400;
+  }
+
+  /* --- WHATSAPP DISCLAIMER --- */
+  .wa-pass {
+    margin: 30px auto; width: 80%;
+    background: #f4e8e8; color: var(--primary);
+    padding: 15px; text-align: center;
+    border: 1px dashed var(--primary);
+    border-radius: 4px;
+  }
+  .wa-title { font-weight: 700; font-size: 12px; margin-bottom: 5px; text-transform: uppercase; }
+  .wa-desc { font-size: 10px; font-style: italic; }
+
+  /* --- FOOTER --- */
+  .footer {
+    text-align: center; margin-top: 40px;
+    font-family: var(--font-serif); font-size: 12px; color: var(--gold);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  
+  <div class="side-text">Wedding Edition • 2024</div>
+
+  <div class="hero-editorial">
+    <img src="https://image2url.com/r2/default/images/1769782321282-6212dc2f-fc74-40ea-acae-d098db4ce6e6.jpeg" class="hero-img" alt="Wedding MC">
+    
+    <div class="hero-overlay-box">
+      <span class="brand-tag">The Masterclass</span>
+      <h1 class="main-title">Wedding MC<br>Mastery</h1>
+      <div class="sub-title">From Basic to Professional</div>
+    </div>
+  </div>
+
+  <div class="story-section">
+    <p class="story-text">
+      Menjadi MC Pernikahan itu bukan sekadar bicara, tapi tentang merangkai rasa. Tekanannya berbeda, momen sakralnya tak bisa diulang, dan emosinya harus dijaga.
+      <br><br>
+      Kelas ini bukan untuk pemula biasa. Ini untuk Nona yang siap naik level, belajar langsung dari dua sudut pandang berbeda untuk menangani <em>The Big Day</em> klien.
+    </p>
+  </div>
+
+  <div class="mentor-section">
+    <div class="section-label">Meet Your Mentors</div>
+    <div class="duo-frame">
+      
+      <div class="mentor-card">
+        <img src="https://image2url.com/r2/default/images/1769782675936-84f6dc1d-e6ce-4e5b-8eba-25e5bf9c1e06.png" class="mentor-img" alt="Riza Kamila">
+        <div class="mentor-name">Riza Kamila</div>
+        <div class="mentor-role">Your Bestie Mentor</div>
+      </div>
+
+      <div class="mentor-card">
+        <img src="https://image2url.com/r2/default/images/1769782694656-dbad0315-2131-4606-95db-2dd365af70ac.png" class="mentor-img" alt="Expert Mentor">
+        <div class="mentor-name">Guest Expert</div>
+        <div class="mentor-role">Professional MC</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="menu-curriculum">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    
+    <div class="menu-head">The Syllabus</div>
+    <ul class="menu-list">
+      <li>
+        Akad vs. Resepsi
+        <span>Membedakan tone suara sakral & pesta.</span>
+      </li>
+      <li>
+        Wedding Protocols & Traditions
+        <span>Dasar-dasar prosesi adat & kirab pengantin.</span>
+      </li>
+      <li>
+        Handling The Unexpected
+        <span>Seni improvisasi saat catering telat / teknis mati.</span>
+      </li>
+      <li>
+        Grooming & Wardrobe
+        <span>Tampil elegan & mahal sesuai tema acara.</span>
+      </li>
+      <li>
+        Scripting The Love Story
+        <span>Menulis naskah yang bikin audiens baper.</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="wa-pass">
+    <div class="wa-title">✨ Exclusive Mentoring Pass ✨</div>
+    <div class="wa-desc">
+      Access to Private WhatsApp Group<br>
+      <strong>Valid for 30 Days Only</strong><br>
+      (Intensive Guidance during the course)
+    </div>
+  </div>
+
+  <div class="footer">
+    Create Unforgettable Moments,<br><strong>Nona!</strong> 💍
+  </div>
+
+</div>
+
+</body>
+</html>
